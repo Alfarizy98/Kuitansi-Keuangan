@@ -151,8 +151,9 @@ export function generatePdf(kuitansi, config) {
     text('F1', 8.5, vx, y, l);
     y -= 12;
   }
+  line(L, y + 7, R, y + 7, 0.8);
 
-  y -= 3;
+  y -= 10;
   text('F1', 8.5, lx, y, 'Banyaknya Uang');
   text('F1', 8.5, vx - 10, y, ':');
   for (const l of wrapText(kuitansi.terbilang, 68)) {
@@ -160,23 +161,30 @@ export function generatePdf(kuitansi, config) {
     y -= 12;
   }
 
-  line(L, y + 4, R, y + 4, 0.7);
-  y -= 10;
+  y -= 4;
+  line(L, y + 2, R, y + 2, 0.8);
+  y -= 14;
   text('F3', 7.5, lx, y, 'Untuk Pembayaran');
   text('F1', 8, vx - 10, y, ':');
+  line(L, y - 3, vx - 4, y - 3, 1.2);
   for (const l of wrapText(kuitansi.untuk_pembayaran, 74)) {
     text('F1', 8.5, vx, y, l);
     y -= 12;
   }
 
-  line(L, y + 3, R, y + 3, 0.8);
+  line(L, y + 2, R, y + 2, 1.2);
+  line(L, y - 10, R, y - 10, 0.8);
 
   // Baris Terbilang (kiri) + YANG MENERIMA (kanan)
-  y -= 16;
+  y -= 28;
   const sig = config.penandatangan;
-  text('F1', 9, lx, y, 'Terbilang :');
-  ops.push(`0.8 w ${vx - 10} ${y - 7} 175 20 re S`);
-  text('F1', 9.5, vx - 2, y - 1, formatRupiah(kuitansi.nominal));
+  line(L, y + 12, 318, y + 12, 1.2);
+  line(L, y - 8, 318, y - 8, 1.2);
+  line(vx - 14, y - 8, vx + 4, y + 14, 1.2);
+  line(296, y - 8, 314, y + 14, 1.2);
+  text('F3', 9, lx, y + 2, 'Terbilang');
+  text('F1', 9, vx - 24, y + 2, ':');
+  text('F2', 9.5, vx + 6, y - 1, formatRupiah(kuitansi.nominal));
 
   const rx = 365;
   text('F1', 7.5, rx, y + 2, 'YANG MENERIMA');
