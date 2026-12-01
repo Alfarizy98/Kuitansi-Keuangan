@@ -178,13 +178,15 @@ export function generatePdf(kuitansi, config) {
   // Baris Terbilang (kiri) + YANG MENERIMA (kanan)
   y -= 28;
   const sig = config.penandatangan;
-  line(L, y + 12, 318, y + 12, 1.2);
-  line(L, y - 8, 318, y - 8, 1.2);
-  line(vx - 14, y - 8, vx + 4, y + 14, 1.2);
-  line(296, y - 8, 314, y + 14, 1.2);
-  text('F3', 9, lx, y + 2, 'Terbilang');
-  text('F1', 9, vx - 24, y + 2, ':');
-  text('F2', 9.5, vx + 6, y - 1, formatRupiah(kuitansi.nominal));
+  ops.push('1 J');
+  line(L, y + 12, 310, y + 12, 1.2);
+  line(L, y - 8, 298, y - 8, 1.2);
+  line(vx - 12, y - 8, vx, y + 12, 1.2);
+  line(298, y - 8, 310, y + 12, 1.2);
+  ops.push('0 J');
+  text('F3', 9, lx, y + 1, 'Terbilang');
+  text('F1', 9, vx - 24, y + 1, ':');
+  text('F2', 9.5, vx + 8, y - 1, formatRupiah(kuitansi.nominal));
 
   const rx = 365;
   text('F1', 7.5, rx, y + 2, 'YANG MENERIMA');
