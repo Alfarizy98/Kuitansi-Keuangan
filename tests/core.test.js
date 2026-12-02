@@ -92,11 +92,12 @@ test('generateDocx menghasilkan DOCX A4 dengan semua isian draf & placeholder TT
 });
 
 test('generatePdf menghasilkan PDF A4 valid dengan placeholder TTE', () => {
-  const buf = generatePdf(sampleKuitansi, sampleConfig);
+  const buf = generatePdf({ ...sampleKuitansi, kepala_desa: 'BUDI SANTOSO' }, sampleConfig);
   const txt = buf.toString('latin1');
   assert.ok(txt.startsWith('%PDF-1.4'));
   assert.ok(txt.includes('/MediaBox [0 0 595.28 841.89]'));
   assert.ok(txt.includes('Rp. 51.072.000'));
   assert.ok(txt.includes('${ttd_pengirim1}'));
+  assert.ok(txt.includes('BUDI SANTOSO'));
   assert.ok(txt.trimEnd().endsWith('%%EOF'));
 });

@@ -149,6 +149,8 @@ function renderPreview() {
   $('p-terbilang').textContent = terbilang;
   $('p-untuk').textContent = untuk;
   $('p-nominal').textContent = formatRupiah(nom);
+  const kepalaDesa = $('f-kepala-desa').value.trim();
+  $('p-nama-1').textContent = kepalaDesa || state.config?.penandatangan?.penerima?.placeholder_nama || '';
   $('char-count').textContent = `${untuk.length} / 300`;
 
   const warnings = [];
@@ -177,6 +179,7 @@ function loadForm(item) {
   $('f-bukukas').value = item?.buku_kas_no || '';
   $('f-tanggal').value = item?.tanggal || todayDDMMYYYY();
   $('f-desa').value = item?.desa || '';
+  $('f-kepala-desa').value = item?.kepala_desa || state.config?.penandatangan?.penerima?.placeholder_nama || '';
   $('f-terima').value = item?.terima_dari || tpl.terima_dari || '';
   $('f-nominal').value = item?.nominal ? String(item.nominal) : '';
   $('f-terbilang').value = item?.terbilang || '';
@@ -257,6 +260,7 @@ async function saveCurrent(e) {
     buku_kas_no: $('f-bukukas').value.trim(),
     tanggal: $('f-tanggal').value.trim(),
     desa: $('f-desa').value.trim(),
+    kepala_desa: $('f-kepala-desa').value.trim(),
     terima_dari: $('f-terima').value.trim(),
     nominal: $('f-nominal').value.trim(),
     terbilang: $('f-terbilang').value.trim(),
@@ -336,7 +340,7 @@ $('btn-sync-terbilang').addEventListener('click', () => {
   $('f-terbilang').value = autoTerbilang(nom);
   renderPreview();
 });
-for (const id of ['f-tahun', 'f-kode', 'f-bukukas', 'f-tanggal', 'f-terima', 'f-untuk']) {
+for (const id of ['f-tahun', 'f-kode', 'f-bukukas', 'f-tanggal', 'f-kepala-desa', 'f-terima', 'f-untuk']) {
   $(id).addEventListener('input', renderPreview);
 }
 

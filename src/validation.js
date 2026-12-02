@@ -86,7 +86,8 @@ export function validateKuitansi(input, config = {}) {
       nominal,
       terbilang,
       untuk_pembayaran: untukPembayaran,
-      desa: String(input.desa ?? '').trim()
+      desa: String(input.desa ?? '').trim(),
+      kepala_desa: String(input.kepala_desa ?? '').trim()
     }
   };
 }

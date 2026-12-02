@@ -117,7 +117,7 @@ export function generateDocx(kuitansi, config) {
     '{{UNTUK_PEMBAYARAN}}': kuitansi.untuk_pembayaran,
     '{{NOMINAL}}': formatRupiah(kuitansi.nominal),
     '{{TTD_1}}': sig.penerima.placeholder_ttd,
-    '{{NAMA_1}}': sig.penerima.placeholder_nama,
+    '{{NAMA_1}}': kuitansi.kepala_desa || sig.penerima.placeholder_nama,
     '{{TTD_2}}': sig.bendahara.placeholder_ttd,
     '{{NAMA_2}}': sig.bendahara.placeholder_nama,
     '{{NIP_2}}': sig.bendahara.nip,

@@ -191,7 +191,7 @@ export function generatePdf(kuitansi, config) {
   const rx = 365;
   text('F1', 7.5, rx, y + 2, 'YANG MENERIMA');
   text('F1', 7.5, rx + 26, y - 46, sig.penerima.placeholder_ttd);
-  text('F1', 7.5, rx, y - 104, sig.penerima.placeholder_nama);
+  text('F1', 7.5, rx, y - 104, kuitansi.kepala_desa || sig.penerima.placeholder_nama);
 
   // Blok 2 kolom di bawah (1 enter di bawah Yang Menerima): SETUJU BAYAR & LUNAS BAYAR
   const sy = y - 136;

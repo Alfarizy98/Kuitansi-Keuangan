@@ -198,7 +198,8 @@ const server = http.createServer(async (req, res) => {
           nominal: r.nominal,
           terbilang: r.terbilang || '',
           untuk_pembayaran: r.untuk_pembayaran,
-          desa: r.desa || ''
+          desa: r.desa || '',
+          kepala_desa: r.kepala_desa || r.nama_penerima || ''
         }, db.config);
 
         if (errors.length) {
