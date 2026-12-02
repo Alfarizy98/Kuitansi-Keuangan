@@ -166,7 +166,7 @@ export function generatePdf(kuitansi, config) {
   y -= 14;
   text('F3', 7.5, lx, y, 'Untuk Pembayaran');
   text('F1', 8, vx - 10, y, ':');
-  line(L, y - 3, vx - 4, y - 3, 1.2);
+  line(L, y - 3, vx - 14, y - 3, 1.2);
   for (const l of wrapText(kuitansi.untuk_pembayaran, 74)) {
     text('F1', 8.5, vx, y, l);
     y -= 12;
