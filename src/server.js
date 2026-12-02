@@ -148,7 +148,7 @@ const server = http.createServer(async (req, res) => {
       if (tanggal) list = list.filter(k => k.tanggal.includes(tanggal));
       if (q) {
         list = list.filter(k =>
-          [k.untuk_pembayaran, k.desa, k.kode_rekening, k.buku_kas_no, k.terima_dari, k.tanggal]
+          [k.untuk_pembayaran, k.desa, k.kepala_desa, k.kode_rekening, k.buku_kas_no, k.terima_dari, k.tanggal]
             .some(v => String(v || '').toLowerCase().includes(q))
         );
       }

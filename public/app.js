@@ -1,5 +1,14 @@
 const $ = (id) => document.getElementById(id);
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 const state = {
   user: null,
   config: null,
@@ -195,6 +204,7 @@ function loadForm(item) {
   }
   $('btn-save').disabled = isFinal;
   $('btn-lock').disabled = isFinal;
+  $('btn-apply-tpl').disabled = isFinal;
   $('form-errors').classList.add('hidden');
   renderPreview();
   renderHistory();
@@ -206,17 +216,24 @@ function renderHistory() {
     box.innerHTML = '<div class="muted">Belum ada kuitansi.</div>';
     return;
   }
-  box.innerHTML = state.items.map(k => `
-    <div class="hist-item ${k.id === state.currentId ? 'active' : ''}" data-id="${k.id}">
+  box.innerHTML = state.items.map(k => {
+    const id = escapeHtml(k.id);
+    const desa = escapeHtml(k.desa || 'Tanpa Desa');
+    const tanggal = escapeHtml(k.tanggal);
+    const nominal = escapeHtml(formatRupiah(k.nominal));
+    const uraian = escapeHtml(String(k.untuk_pembayaran || '').slice(0, 60));
+    return `
+    <div class="hist-item ${k.id === state.currentId ? 'active' : ''}" data-id="${id}">
       <div>
-        <div><strong>${k.desa || 'Tanpa Desa'}</strong> · ${k.tanggal} · <span class="pill ${k.status === 'final' ? 'final' : ''}">${k.status === 'final' ? 'ARSIP' : 'DRAF'}</span></div>
-        <div class="hist-meta">${formatRupiah(k.nominal)} — ${k.untuk_pembayaran.slice(0, 60)}</div>
+        <div><strong>${desa}</strong> · ${tanggal} · <span class="pill ${k.status === 'final' ? 'final' : ''}">${k.status === 'final' ? 'ARSIP' : 'DRAF'}</span></div>
+        <div class="hist-meta">${nominal} — ${uraian}</div>
       </div>
       <div class="hist-actions">
-        <button type="button" class="btn small dup-btn" data-id="${k.id}">Duplikat</button>
+        <button type="button" class="btn small dup-btn" data-id="${id}">Duplikat</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   box.querySelectorAll('.hist-item').forEach(el => {
     el.addEventListener('click', (e) => {
@@ -241,7 +258,7 @@ async function refreshHistory() {
     const q = qRaw.toLowerCase();
     const all = readLocalItems();
     state.items = q
-      ? all.filter(k => [k.untuk_pembayaran, k.desa, k.kode_rekening, k.buku_kas_no, k.terima_dari, k.tanggal].some(v => String(v || '').toLowerCase().includes(q)))
+      ? all.filter(k => [k.untuk_pembayaran, k.desa, k.kepala_desa, k.kode_rekening, k.buku_kas_no, k.terima_dari, k.tanggal].some(v => String(v || '').toLowerCase().includes(q)))
       : all;
     renderHistory();
     return;
@@ -345,6 +362,7 @@ for (const id of ['f-tahun', 'f-kode', 'f-bukukas', 'f-tanggal', 'f-kepala-desa'
 }
 
 $('btn-apply-tpl').addEventListener('click', () => {
+  if ($('btn-apply-tpl').disabled) return;
   const tpl = state.templates[0];
   if (!tpl) return;
   const bulan = $('tpl-bulan').value.trim();
